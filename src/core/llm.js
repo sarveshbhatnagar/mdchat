@@ -17,6 +17,9 @@ async function ollamaGenerate(model, prompt, baseURL) {
             prompt: prompt,
             stream: false
         });
+        if (!response || !response.response) {
+            throw new Error('Ollama returned an invalid response format');
+        }
         return response.response;
     } catch (error) {
         throw new Error(`Ollama error: ${error.message}. Make sure Ollama is running and the model '${model}' is installed.`);
